@@ -1,0 +1,26 @@
+-- 司机运单表
+CREATE TABLE IF NOT EXISTS tms_driver_waybill (
+    id              INT AUTO_INCREMENT PRIMARY KEY COMMENT '主键ID',
+    driver_username VARCHAR(64)  NOT NULL COMMENT '司机账号',
+    order_code      VARCHAR(64)  NOT NULL COMMENT '订单编号',
+    customer        VARCHAR(128)          COMMENT '客户名称',
+    delivery_city   VARCHAR(64)           COMMENT '收货城市',
+    delivery_address VARCHAR(256)         COMMENT '收货地址',
+    status          VARCHAR(32)           COMMENT '状态',
+    receive_time    VARCHAR(32)           COMMENT '接收时间',
+    latest_action_type  VARCHAR(32)       COMMENT '最近操作类型',
+    latest_action_time  VARCHAR(32)       COMMENT '最近操作时间',
+    current_location_text VARCHAR(256)     COMMENT '当前位置描述',
+    longitude       VARCHAR(32)           COMMENT '经度',
+    latitude        VARCHAR(32)           COMMENT '纬度',
+    image_count     INT DEFAULT 0        COMMENT '图片数量',
+    images          TEXT                  COMMENT '图片ID列表(JSON数组)',
+    remark          VARCHAR(512)          COMMENT '备注',
+    create_time     DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    create_user     VARCHAR(64)           COMMENT '创建人',
+    modify_time     DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
+    modify_user     VARCHAR(64)           COMMENT '修改人',
+    is_delete       TINYINT(1) DEFAULT 0 COMMENT '逻辑删除标记',
+    INDEX idx_driver_username (driver_username),
+    INDEX idx_order_code (order_code)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='司机运单表';

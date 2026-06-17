@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: tms-user-svc
+  datasource:
+    url: jdbc:mysql://localhost:3306/tms
+    username: root
+    password: root
+  cloud:
+    nacos:
+      server-addr: 127.0.0.1:8848
+      username: nacos
+      password: nacos1234
+      config:
+        file-extension: yml
+  config:
+    import:
+      - optional:nacos:tms-user-svc.yml
+      - optional:nacos:tms-jdbc.yml
+      - optional:nacos:tms-role.yml
+server:
+  port: 8082
+role:
+  admin:
+    role-id: 1
+    role-name: admin
+  driver:
+    role-id: 2
+    role-name: driver
