@@ -1,0 +1,3 @@
+# GitNexus-specific ignores
+# Keep documentation artifacts out of the code knowledge graph.
+docs/
